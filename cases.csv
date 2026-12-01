@@ -1,0 +1,16 @@
+SKU,Qty,Delivery_Count,Expected
+Crate clips,8,,Not counted
+Box labels,8,0,Short by 8
+Packing slips,8,5,Short by 3
+Shelf tags,8,8,Matched
+Bin dividers,8,9,Over by 1
+Cable wraps,8,03,Short by 5
+Tray inserts,8, 8 ,Matched
+Cart hooks,8,-2,Review count
+Stacking trays,8,3.5,Review count
+Half units,7.5,8,Review ordered units
+Unpriced count,,1,Review ordered units
+Cancelled quantity,0,1,Review ordered units
+Damaged note,8,damaged,Review count
+Double entry,8,"1,000",Review count
+Out of scope,8,1234567890,Review count

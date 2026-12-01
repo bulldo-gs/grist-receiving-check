@@ -1,0 +1,15 @@
+# Whole-unit supplier orders. Delivery_Count is a Text data column.
+raw = ($Delivery_Count or "").strip()
+if not raw:
+  return "Not counted"
+if len(raw) > 9 or not all(c in "0123456789" for c in raw):
+  return "Review count"
+ordered = $Qty
+if not isinstance(ordered, (int, float)) or not 0 < ordered <= 999999999 or int(ordered) != ordered:
+  return "Review ordered units"
+difference = int(raw) - int(ordered)
+if difference < 0:
+  return "Short by " + str(-difference)
+if difference > 0:
+  return "Over by " + str(difference)
+return "Matched"

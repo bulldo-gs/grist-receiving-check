@@ -1,0 +1,22 @@
+# Check the delivery before closing a purchase order
+
+Eight bin dividers were ordered. The carton holds five. On a receiving desk, those three missing units matter before someone sets the whole order to Received. This check gives each incoming line its own count.
+
+## Try it in a fresh Grist document
+
+1. Choose Add New → Import document and open `receiving-check.grist`. The fifteen supply lines are fictitious.
+2. Open Incoming Order Line Items. The Packing slips line shows 8 ordered and 5 counted. Change its Delivery Count to 8. Receipt Check changes from **Short by 3** to **Matched**.
+3. Clear the count to see **Not counted**, then enter the character 0 to see **Short by 8**. The separate Text entry preserves that distinction.
+4. Check the About page for the use limits and reusable code notice. The optional CSV lists expected results for all fifteen lines.
+
+## Add to a copy of Inventory Manager
+
+1. Open the maker's template and use **Save Copy**. Open the incoming order lines table and inspect the **Qty** column ID, `Qty`. [Inventory Manager](https://www.getgrist.com/templates/inventory-manager/)
+2. In that table add a **Text data column** named **Delivery Count**. Confirm its column ID is `Delivery_Count`. Store the cumulative accepted pieces for this line, including deliveries on earlier days. Enter up to nine whole-number digits. Leave it blank until someone physically counts.
+3. Add a **Text formula column** named **Receipt Check**. Paste the full contents of `receipt-check.gristformula` into its formula editor. [Formula editing](https://support.getgrist.com/formulas/)
+4. Put the two fields beside Qty in the order's line-items view. Test a local sample line at 8 ordered and 5 counted. Have the receiver review every discrepancy and uncounted line before manually closing the order. A partner can add the two fields once to its master and copy the document for each customer. [Copying template structure and formulas](https://support.getgrist.com/creating-doc/)
+5. For a split delivery of five pieces followed by three, edit 5 to 8 when the remaining pieces arrive. A dated per-shipment ledger or an accounting stock adjustment needs a separate design.
+
+The check handles 1–999,999,999 ordered units and 0–999,999,999 counted units per line. Decimal units, negatives, grouped thousands or an invalid ordered quantity prompt a review. A discrepancy is an instruction to investigate. Staff retain control of the order status and any stock adjustments. A second person should run the exercise before adding it to a working template.
+
+The original formula and sample carry the MIT notice in LICENSE.txt. Keep the notice with copies and substantial extracts. The fixture was built from an empty document with synthetic data. Obtain Grist's own Inventory Manager directly from its maker.
