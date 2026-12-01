@@ -21,6 +21,11 @@ Open the worksheet directly in Grist. For a workshop or client template, the ver
 
 Two cartons read `000071` and `71`. The first belongs in Bin A2 and the other in Bin F9. [Open the printable labels and editable stockroom exercise](stockroom/README.md). The native Grist document and spreadsheet show both shelf locations when a code has two matches. Trainers can move one item and ask a second learner to find it again.
 
+
+## Rearm a low-stock warning after a delivery
+
+A shelf reading falls from 52 to 49 and then to 47. A receipt brings it back to 50 before it falls to 49 again. [Rehearse those two threshold crossings in Node-RED and Google Sheets](low-stock/README.md). The fixture separates exact SKUs, missing readings and the first observation of an already-low item.
+
 ## Run the exercise inside your own training site
 
 [Download the self-hosted website kit](https://bulldo.gs/demos/receiving-check/host-the-worksheet.zip). It includes the original worksheet, an HTML wrapper, installation instructions and the MIT license. Upload the supplied folder to your static host and paste its iframe into a lesson. A trainer can put it under the docs folder in a MkDocs project and build the site normally. If the site lives under a path such as <code>/training/</code>, use the full published worksheet address in both the iframe and its full-size link.

@@ -1,0 +1,119 @@
+[
+  {
+    "id": "1197000000000001",
+    "type": "tab",
+    "label": "Low-stock rehearsal",
+    "disabled": false,
+    "info": "Reset practice state before replaying a batch or changing the threshold."
+  },
+  {
+    "id": "1197000000000002",
+    "z": "1197000000000001",
+    "type": "inject",
+    "name": "Reset practice state",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "payload": "{}",
+    "payloadType": "json",
+    "topic": "reset",
+    "repeat": "",
+    "once": false,
+    "x": 180,
+    "y": 70,
+    "wires": [
+      [
+        "1197000000000006"
+      ]
+    ]
+  },
+  {
+    "id": "1197000000000003",
+    "z": "1197000000000001",
+    "type": "inject",
+    "name": "Replay the stock log",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "payload": "{\"threshold\":50,\"rows\":[[1,\"000071\",52],[1,\"71\",49],[2,\"000071\",49],[3,\"000071\",47],[4,\"000071\",null],[2,\"71\",48],[5,\"000071\",50],[6,\"000071\",49]]}",
+    "payloadType": "json",
+    "topic": "readings",
+    "repeat": "",
+    "once": false,
+    "x": 180,
+    "y": 135,
+    "wires": [
+      [
+        "1197000000000006"
+      ]
+    ]
+  },
+  {
+    "id": "1197000000000004",
+    "z": "1197000000000001",
+    "type": "inject",
+    "name": "Next reading: 48 units",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "payload": "{\"threshold\":50,\"rows\":[[7,\"000071\",48]]}",
+    "payloadType": "json",
+    "topic": "readings",
+    "repeat": "",
+    "once": false,
+    "x": 180,
+    "y": 200,
+    "wires": [
+      [
+        "1197000000000006"
+      ]
+    ]
+  },
+  {
+    "id": "1197000000000006",
+    "z": "1197000000000001",
+    "type": "function",
+    "name": "Track each exact SKU",
+    "func": "function stockThreshold_(threshold) {\n  if (!Number.isSafeInteger(threshold) || threshold < 0) {\n    throw new Error('Choose a nonnegative whole-number threshold.');\n  }\n}\n\nfunction stockStep_(previous, sequence, sku, units, threshold) {\n  stockThreshold_(threshold);\n  if (typeof sku !== 'string' || !sku || sku.trim() !== sku) {\n    throw new Error('Use an exact text SKU. Keep its leading zeros.');\n  }\n  if (!Number.isSafeInteger(sequence) || sequence < 1) throw new Error('Use a positive sequence number.');\n  if (previous && previous.threshold !== threshold) throw new Error('Reset and replay the log for a new threshold.');\n  if (previous && sequence <= previous.sequence) return {label: 'Earlier or repeated reading', alert: false};\n  const prior = previous ? previous.state : 'unseen';\n  let state = prior;\n  let label;\n  if (units === '' || units === null) {\n    label = 'Missing reading';\n  } else {\n    if (!Number.isSafeInteger(units) || units < 0) throw new Error('Use nonnegative whole units or a blank.');\n    state = units < threshold ? 'low' : 'ready';\n    if (state === 'low') {\n      label = prior === 'low' ? 'Still low' : prior === 'unseen' ? 'First observed low' : 'Crossed below';\n    } else {\n      label = prior === 'low' ? 'Recovered' : 'At or above threshold';\n    }\n  }\n  return {label, alert: state === 'low' && units !== '' && units !== null && prior !== 'low',\n          next: {sequence, state, threshold}};\n}\n\nif (msg.topic === 'reset') {\n    context.set('readings', {});\n    return {payload: 'Practice state cleared'};\n}\nconst log = context.get('readings') || {};\nconst batch = msg.payload;\nif (!Array.isArray(batch.rows)) throw new Error('Supply rows of sequence, text SKU and units.');\nstockThreshold_(batch.threshold);\nconst pending = { ...log };\nconst output = [];\nfor (const [sequence, sku, units] of batch.rows) {\n    const key = 'sku:' + sku;\n    const previous = pending[key];\n    const result = stockStep_(previous, sequence, sku, units, batch.threshold);\n    if (result.next) pending[key] = result.next;\n    output.push({sequence, sku, units, decision: result.label, alert: result.alert});\n}\ncontext.set('readings', pending);\nreturn {payload: {candidates: output.filter(row => row.alert).length, readings: output}};\n",
+    "outputs": 1,
+    "x": 480,
+    "y": 135,
+    "wires": [
+      [
+        "1197000000000007"
+      ]
+    ]
+  },
+  {
+    "id": "1197000000000007",
+    "z": "1197000000000001",
+    "type": "debug",
+    "name": "Stock decisions",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 715,
+    "y": 135,
+    "wires": []
+  }
+]
