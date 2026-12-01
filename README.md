@@ -13,6 +13,12 @@ Open the worksheet directly in Grist. For a workshop or client template, the ver
 3. Clear the count to see **Not counted**, then enter the character 0 to see **Short by 8**. The separate Text entry preserves that distinction.
 4. Check the About page for the use limits and reusable code notice. The optional CSV lists expected results for all fifteen lines.
 
+## Run the exercise inside your own training site
+
+[Download the self-hosted website kit](https://bulldo.gs/demos/receiving-check/host-the-worksheet.zip). It includes the original worksheet, an HTML wrapper, installation instructions and the MIT license. Upload the supplied folder to your static host and paste its iframe into a lesson. A trainer can put it under the docs folder in a MkDocs project and build the site normally. If the site lives under a path such as <code>/training/</code>, use the full published worksheet address in both the iframe and its full-size link.
+
+Have two learners open the lesson. When one changes the Packing slips count from five to eight, that learner sees **Matched**. The other still sees **Short by 3**. The online exercise loads Grist’s static runtime, and the native worksheet can also be opened in Grist.
+
 ## Add to a copy of Inventory Manager
 
 1. Open the maker's template and use **Save Copy**. Open the incoming order lines table and inspect the **Qty** column ID, `Qty`. [Inventory Manager](https://www.getgrist.com/templates/inventory-manager/)
