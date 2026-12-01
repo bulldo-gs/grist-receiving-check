@@ -13,6 +13,10 @@ Open the worksheet directly in Grist. For a workshop or client template, the ver
 3. Clear the count to see **Not counted**, then enter the character 0 to see **Short by 8**. The separate Text entry preserves that distinction.
 4. Check the About page for the use limits and reusable code notice. The optional CSV lists expected results for all fifteen lines.
 
+## Find a bin by scanning the shelf label
+
+Two cartons read `000071` and `71`. The first belongs in Bin A2 and the other in Bin F9. [Open the printable labels and editable stockroom exercise](stockroom/README.md). The native Grist document and spreadsheet show both shelf locations when a code has two matches. Trainers can move one item and ask a second learner to find it again.
+
 ## Run the exercise inside your own training site
 
 [Download the self-hosted website kit](https://bulldo.gs/demos/receiving-check/host-the-worksheet.zip). It includes the original worksheet, an HTML wrapper, installation instructions and the MIT license. Upload the supplied folder to your static host and paste its iframe into a lesson. A trainer can put it under the docs folder in a MkDocs project and build the site normally. If the site lives under a path such as <code>/training/</code>, use the full published worksheet address in both the iframe and its full-size link.
