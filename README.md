@@ -4,6 +4,10 @@ Eight bin dividers were ordered. The carton holds five. On a receiving desk, tho
 
 ## Try it in a fresh Grist document
 
+[Download the Grist worksheet (.grist)](https://bulldo.gs/downloads/grist-receiving/v1/receiving-check.grist) · [Download the partner kit (.zip)](https://bulldo.gs/downloads/grist-receiving/v1/source.zip)
+
+Open the worksheet directly in Grist. For a workshop or client template, the version 1.0.0 kit includes the same worksheet, the standalone formula, the 15 expected results and the MIT license.
+
 1. Choose Add New → Import document and open `receiving-check.grist`. The fifteen supply lines are fictitious.
 2. Open Incoming Order Line Items. The Packing slips line shows 8 ordered and 5 counted. Change its Delivery Count to 8. Receipt Check changes from **Short by 3** to **Matched**.
 3. Clear the count to see **Not counted**, then enter the character 0 to see **Short by 8**. The separate Text entry preserves that distinction.
