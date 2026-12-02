@@ -6,6 +6,10 @@ Eight bin dividers were ordered. The carton holds five. On a receiving desk, tho
 
 Two receipts share the same filename. [Download the receiving trainer kit](https://github.com/bulldo-gs/grist-receiving-check/releases/download/delivery-receipts-v1/delivery-receipts-trainer.zip) to select one delivery, recover both slips in separate row folders, and check which line each file came from. [Read the exercise and editable source](delivery-receipts/README.md).
 
+## Send two split deliveries to purchasing
+
+Five dividers arrive on Tuesday and three on Thursday. [Open the UBL receipt-advice workshop](receipt-advice/README.md) to export both deliveries from Grist and let purchasing import them. A replay of Tuesday’s receipt keeps the order-line total at eight.
+
 ## Try it in a fresh Grist document
 
 [Download the Grist worksheet (.grist)](https://bulldo.gs/downloads/grist-receiving/v1/receiving-check.grist) · [Download the partner kit (.zip)](https://bulldo.gs/downloads/grist-receiving/v1/source.zip)
